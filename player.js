@@ -34,8 +34,8 @@ all('[data-image],[data-film]').forEach(b=>b.onclick=()=>{
  pauseOthers();$('b',panel).textContent=titles[name];
  movie.hidden=!b.dataset.film;still.hidden=!b.dataset.image;
  panel.showModal();
- if(b.dataset.film){movie.src='media/'+name+'.mp4';movie.play().catch(()=>{})}
- else{still.alt=titles[name];still.src='media/'+name+'.webp'}
+ if(b.dataset.film){movie.src='media/'+name+'.mp4'+(name==='showreel'?'?v=2':'');movie.play().catch(()=>{})}
+ else{still.alt=titles[name];still.src=$('img',b).src}
 });
 panel.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load();still.removeAttribute('src')};
 panel.onclick=e=>{if(e.target===panel)panel.close()};

@@ -28,14 +28,14 @@ for(const stage of all('.stage')){
  video.onended=()=>{video.controls=false;start.hidden=false;seek.forEach(b=>b.classList.remove('active'))};
 }
 const panel=$('dialog'), movie=$('video',panel), still=$('img',panel);
-const titles={showreel:'Serhii Kushnir · Gameplay Showreel',orbit:'Iron Constellations',hex:'HEXBORNE',forge:'Forgefall',zombik:'Project Zombik',micro:'MicroCar Racing',skat:'Iron Constellations · Skat',fleet:'Iron Constellations'};
+const titles={showreel:'Serhii Kushnir · Gameplay Showreel',hex:'HEXBORNE',forge:'Forgefall',zombik:'Project Zombik',micro:'MicroCar Racing'};
 all('[data-image],[data-film]').forEach(b=>b.onclick=()=>{
  const name=b.dataset.film||b.dataset.image;
- pauseOthers();$('b',panel).textContent=titles[name];
+ pauseOthers();$('b',panel).textContent=titles[name]||$('img',b).alt;
  movie.hidden=!b.dataset.film;still.hidden=!b.dataset.image;
  panel.showModal();
  if(b.dataset.film){movie.src='media/'+name+'.mp4'+(name==='showreel'?'?v=2':'');movie.play().catch(()=>{})}
- else{still.alt=titles[name];still.src=$('img',b).src}
+ else{still.alt=$('img',b).alt;still.src=$('img',b).src}
 });
 panel.onclose=()=>{movie.pause();movie.removeAttribute('src');movie.load();still.removeAttribute('src')};
 panel.onclick=e=>{if(e.target===panel)panel.close()};

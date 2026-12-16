@@ -19,7 +19,7 @@ document.querySelectorAll('[data-version]').forEach(btn=>{
   play(card.querySelector('.ad-cover'));
  };
 });
-const starts={showreel:'showreel',short:'zoz',cinematic:'apex',demo:'boarding',breakdown:'stages'};
+const starts={showreel:'showreel',short:'zoz',cinematic:'apex',demo:'boarding',breakdown:'stages',veluna:'veluna'};
 function play(el){
  const key=el.dataset.clip;
  activeCard=el.closest('.ad-card');
@@ -27,7 +27,7 @@ function play(el){
  dialog.classList.toggle('comparing',!!activeCard);
  if(activeCard)updateVersion(activeCard,activeCard.querySelector('[aria-pressed="true"]').dataset.version);
  document.getElementById('title').textContent=el.dataset.label;
- dialog.classList.toggle('vertical',!!activeCard||['zoz','kael','kailis','weightless'].includes(key));
+ dialog.classList.toggle('vertical',!!activeCard||['zoz','kael','kailis','weightless','veluna'].includes(key));
  if(!dialog.open)dialog.showModal();
  video.poster=activeCard?el.querySelector('img').src:'media/'+(key==='showreel'?'cover':key)+'.jpg';
  video.src='media/'+key+'.mp4';
@@ -39,11 +39,15 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 dialog.onclose=()=>{
  activeCard=null;
  video.pause(); video.removeAttribute('src'); video.removeAttribute('poster'); video.load();
- if(Object.hasOwn(starts,location.hash.slice(1))) history.replaceState(null,'',location.pathname+location.search);
+ if(location.hash==='#veluna'){
+  history.replaceState(null,'',location.pathname+location.search+'#ugc');
+  document.getElementById('ugc').scrollIntoView();
+  openLinked();
+ }else if(Object.hasOwn(starts,location.hash.slice(1))) history.replaceState(null,'',location.pathname+location.search);
 };
 function openLinked(){
  const id=location.hash.slice(1);
- document.querySelectorAll('.langs a').forEach(a=>a.hash=id==='ads'?'ads':'');
+ document.querySelectorAll('.langs a').forEach(a=>a.hash=['ads','ugc','veluna'].includes(id)?id:'');
  if(Object.hasOwn(starts,id))play(document.querySelector('[data-clip="'+starts[id]+'"]'));
 }
 addEventListener('hashchange',openLinked);

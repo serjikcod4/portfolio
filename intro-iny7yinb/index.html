@@ -103,15 +103,15 @@ footer,.row{gap:14px}
 <p class="lead">I build tools that take repetitive work off people’s hands. My projects range from an assistant that checks customer orders to a Python script that assembles short films.</p>
 <p class="status">Available now · Remote from Boryspil, Ukraine · English B2</p>
 <div class="player">
-<div class="player-top"><small>Voice introduction</small><a href="introduction.mp4">Open video ↗</a></div>
-<audio controls preload="metadata" src="intro.m4a" aria-label="Serhii’s introduction"></audio>
+<div class="player-top"><small>Voice introduction</small><a href="introduction.mp4?v=2">Open video ↗</a></div>
+<audio controls preload="metadata" src="intro.m4a?v=2" aria-label="Serhii’s introduction"></audio>
 <div class="controls" hidden>
 <button type="button" aria-label="Play introduction"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3L21 12 6 21Z"/></svg></button>
-<div class="wave"><input type="range" min="0" max="80.313" value="0" step="0.1" aria-label="Playback position"></div>
-<time>0:00 / 1:20</time>
+<div class="wave"><input type="range" min="0" max="120" value="0" step="0.1" aria-label="Playback position"></div>
+<time>0:00 / 2:00</time>
 </div>
-<noscript><a href="intro.m4a">Open audio</a></noscript>
-<a hidden id="fallback" href="intro.m4a">Download audio</a>
+<noscript><a href="intro.m4a?v=2">Open audio</a></noscript>
+<a hidden id="fallback" href="intro.m4a?v=2">Download audio</a>
 </div>
 </div>
 <img class="face" src="../media/serhii.webp" alt="Serhii Kushnir" width="1122" style="height:auto">
@@ -159,12 +159,12 @@ footer,.row{gap:14px}
 </main>
 <footer>
 <span>Serhii Kushnir · Ukraine</span>
-<div class="row"><a href="https://www.linkedin.com/in/serhii-kushnir-19157728a/">LinkedIn ↗</a><a href="intro.m4a" download="Serhii-Kushnir-Intro.m4a">Audio</a><a href="Serhii-Kushnir-Resume.pdf">View résumé</a></div>
+<div class="row"><a href="https://www.linkedin.com/in/serhii-kushnir-19157728a/">LinkedIn ↗</a><a href="intro.m4a?v=2" download="Serhii-Kushnir-Intro.m4a">Audio</a><a href="Serhii-Kushnir-Resume.pdf">View résumé</a></div>
 </footer>
 <script>
 const audio=document.querySelector('audio'), play=document.querySelector('button'),
 range=document.querySelector('input'), wave=document.querySelector('.wave'), timer=document.querySelector('time')
-const bars=[55, 97, 84, 73, 69, 68, 7, 73, 62, 81, 94, 44, 42, 74, 83, 70, 61, 28, 69, 80, 37, 63, 72, 63, 67, 66, 62, 4, 79, 75, 81, 28, 73, 46, 41, 53, 50, 67, 58, 33, 61, 70, 57, 38, 82, 68, 58, 63, 79, 42, 62, 75, 58, 78, 64, 68, 64, 75, 63, 70, 54, 4, 20, 81, 62, 79, 40, 4, 68, 70, 73, 29, 61, 77, 45, 29, 65, 78, 67, 53, 52, 71, 67, 78, 69, 7, 11, 100, 76, 79, 71, 61, 4, 74, 58, 64, 53, 49, 66, 61, 4, 37, 78, 53, 40, 77, 66, 65, 10, 57, 70, 4].map(height=>{
+const bars=[80, 84, 74, 67, 57, 87, 89, 90, 61, 90, 79, 94, 81, 81, 60, 83, 90, 98, 66, 59, 76, 76, 36, 83, 64, 99, 39, 62, 77, 69, 36, 75, 53, 69, 70, 61, 64, 48, 82, 69, 66, 45, 46, 64, 54, 33, 74, 49, 91, 87, 70, 92, 73, 79, 63, 91, 67, 77, 99, 60, 63, 72, 100, 90, 75, 81, 68, 68, 62, 78, 48, 73, 71, 70, 63, 71, 72, 52, 4, 74, 72, 49, 37, 77, 60, 66, 63, 34, 76, 68, 45, 71, 73, 71, 4, 88, 76, 76, 50, 65, 56, 61, 53, 66, 4, 73, 43, 71, 66, 41, 66, 40].map(height=>{
   const bar=document.createElement('i')
   bar.style.height=height+'%'
   wave.append(bar)
@@ -174,7 +174,7 @@ function clock(t){
   return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
 }
 function update(){
-  const d=audio.duration||80.313, t=audio.currentTime
+  const d=audio.duration||120, t=audio.currentTime
   range.max=d
   range.value=t
   range.setAttribute('aria-valuetext',clock(t)+' of '+clock(d))

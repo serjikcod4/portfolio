@@ -134,3 +134,13 @@ body:has(dialog[open]){overflow:hidden}
  .space:after{display:none}
  .credit{top:46vw;background:#06101ebe;border-radius:28px;padding:4px 12px 4px 4px}
 }
+
+.grass-notes{margin-top:32px;padding:28px 0 0;border-top:1px solid var(--edge)}
+.grass-notes h3{color:var(--teal)}
+.grass-notes p{font-size:15px;line-height:1.6}
+#grasspulse .chapters button{gap:12px}
+@media(max-width:1000px){nav{gap:12px;font-size:12px}}
+@media(max-width:735px){#grasspulse .chapters{grid-template-columns:1fr}}
+#grasspulse .play{position:absolute;right:5%;bottom:8%;width:clamp(44px,9%,72px);height:auto;aspect-ratio:1}
+#grasspulse .play svg{width:47%}
+@media(max-width:440px){#grasspulse .watch{font-size:11px;left:12px}}

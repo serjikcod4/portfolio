@@ -6,7 +6,7 @@ for(const tab of all('[data-tab]')){
  tab.onclick=()=>{
    pauseOthers();
    all('[data-tab]').forEach(t=>t.setAttribute('aria-pressed',String(tab===t)));
-   all('.stage').forEach(s=>s.hidden=s.id!==tab.dataset.tab);
+   all('#unreal .stage').forEach(s=>s.hidden=s.id!==tab.dataset.tab);
  };
 }
 for(const stage of all('.stage')){
